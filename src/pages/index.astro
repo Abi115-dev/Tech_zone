@@ -1,11 +1,174 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Inicio | TechZone">
+
+  <section class="hero">
+    <div class="contenido">
+      <p class="etiqueta">TECNOLOGÍA A TU ALCANCE</p>
+
+      <h1>Descubre el futuro de la <span>tecnología</span></h1>
+
+      <p class="descripcion">
+        Encuentra los mejores accesorios y dispositivos tecnológicos
+        para mejorar tu día a día.
+      </p>
+
+      <div class="botones">
+        <a href="/productos" class="btn-principal">
+          Ver productos
+        </a>
+
+        <a href="/contacto" class="btn-secundario">
+          Contáctanos
+        </a>
+      </div>
+    </div>
+
+    <div class="imagen">
+      <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800" alt="Dispositivos tecnológicos" />
+    </div>
+  </section>
+
+  <section class="beneficios">
+    <h2>¿Por qué elegir TechZone?</h2>
+
+    <div class="tarjetas">
+      <article>
+        <h3>🚀 Calidad</h3>
+        <p>Productos tecnológicos de excelente calidad.</p>
+      </article>
+
+      <article>
+        <h3>💜 Innovación</h3>
+        <p>Descubre las últimas tendencias tecnológicas.</p>
+      </article>
+
+      <article>
+        <h3>⭐ Confianza</h3>
+        <p>Una experiencia de compra sencilla y segura.</p>
+      </article>
+    </div>
+  </section>
+
 </Layout>
+
+<style>
+  .hero {
+    min-height: 580px;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+  }
+
+  .contenido {
+    max-width: 550px;
+  }
+
+  .etiqueta {
+    color: #a855f7;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  h1 {
+    font-size: 52px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  h1 span {
+    color: #a855f7;
+  }
+
+  .descripcion {
+    color: #b8b5c2;
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+
+  .botones {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn-principal, .btn-secundario {
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .btn-principal {
+    background: #9333ea;
+    color: white;
+  }
+
+  .btn-secundario {
+    border: 1px solid #9333ea;
+    color: white;
+  }
+
+  .imagen img {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 20px;
+  }
+
+  .beneficios {
+    padding: 60px 8%;
+    background: #15121e;
+    text-align: center;
+  }
+
+  .beneficios h2 {
+    margin-bottom: 35px;
+    font-size: 30px;
+  }
+
+  .tarjetas {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tarjetas article {
+    background: #211b2d;
+    padding: 30px;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .tarjetas h3 {
+    margin-bottom: 15px;
+    color: #c084fc;
+  }
+
+  .tarjetas p {
+    color: #b8b5c2;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 750px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 38px;
+    }
+
+    .botones {
+      justify-content: center;
+    }
+  }
+</style>
