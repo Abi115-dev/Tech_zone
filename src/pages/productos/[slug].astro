@@ -1,0 +1,133 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { productos } from "../../Data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto) => ({
+    params: { slug: producto.slug },
+    props: { producto }
+  }));
+}
+
+const { producto } = Astro.props;
+---
+
+<Layout title={`${producto.nombre} | TechZone`}>
+  <section class="detalle">
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: "Productos", href: "/productos" },
+        { texto: producto.nombre },
+      ]}
+    />
+
+    <div class="producto">
+      <div class="imagen">
+        <img src={producto.imagen} alt={producto.nombre} />
+      </div>
+
+      <div class="informacion">
+        <p class="categoria">TECHZONE / PRODUCTOS</p>
+        <h1>{producto.nombre}</h1>
+        <p class="descripcion">{producto.descripcion}</p>
+        <h2>${producto.precio.toFixed(2)}</h2>
+
+        <button onclick="alert('¡Producto agregado al carrito!')">
+          Agregar al carrito
+        </button>
+
+        <a href="/productos" class="volver">
+          Volver a productos
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .detalle {
+    background: #0d0b14;
+    color: white;
+    padding: 35px 8% 70px;
+    min-height: 65vh;
+  }
+
+  .producto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 25px auto 0;
+  }
+
+  .imagen {
+    background: #191522;
+    border-radius: 18px;
+    padding: 25px;
+  }
+
+  .imagen img {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+  }
+
+  .categoria {
+    color: #a855f7;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .informacion h1 {
+    font-size: 35px;
+    margin: 15px 0;
+  }
+
+  .descripcion {
+    color: #aaa;
+    line-height: 1.7;
+  }
+
+  .informacion h2 {
+    color: #c084fc;
+    font-size: 30px;
+    margin: 25px 0;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background: #7e22ce;
+  }
+
+  .volver {
+    display: inline-block;
+    margin-top: 20px;
+    color: #c084fc;
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    .producto {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .informacion h1 {
+      font-size: 27px;
+    }
+  }
+</style>

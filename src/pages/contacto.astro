@@ -1,12 +1,19 @@
-
 ---
 import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 ---
 
 <Layout title="Contacto | TechZone">
+  <div class="contenedor-migas">
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: "Contacto" },
+      ]}
+    />
+  </div>
 
   <section class="contacto">
-
     <div class="informacion">
       <p class="etiqueta">ESTAMOS PARA AYUDARTE</p>
       <h1>Contáctate con <span>nosotros</span></h1>
@@ -47,12 +54,10 @@ import Layout from "../layouts/Layout.astro";
         <button type="submit">Enviar mensaje</button>
       </form>
     </div>
-
   </section>
-
 </Layout>
 
-<script>  
+<script>
 const formulario = document.querySelector("#formContacto");
 
 if (formulario instanceof HTMLFormElement) {
@@ -67,13 +72,17 @@ if (formulario instanceof HTMLFormElement) {
 </script>
 
 <style>
+  .contenedor-migas {
+    padding: 35px 8% 0;
+  }
+
   .contacto {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 60px;
-    padding: 70px 8%;
-    min-height: 650px;
+    padding: 20px 8% 70px;
+    min-height: 600px;
   }
 
   .informacion {

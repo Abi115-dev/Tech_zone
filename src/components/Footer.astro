@@ -1,14 +1,33 @@
+---
+import { menuPrincipal } from "../Data/navegacion.js";
+import { productos } from "../Data/productos.js";
+---
 
 <footer class="footer">
-  <div class="contenido">
-    <h2>TECH<span>ZONE</span></h2>
-    <p>La tecnología que necesitas, al alcance de tus manos.</p>
-  </div>
+  <div class="columnas">
 
-  <div class="redes">
-    <a href="/">Inicio</a>
-    <a href="/productos">Productos</a>
-    <a href="/contacto">Contacto</a>
+    <div class="contenido">
+      <h2>TECH<span>ZONE</span></h2>
+      <p>
+        La tecnología que necesitas,
+        al alcance de tus manos.
+      </p>
+    </div>
+
+    <div class="navegacion">
+      <h3>Navegación</h3>
+      {menuPrincipal.map((item) => (
+        <a href={item.href}>{item.texto}</a>
+      ))}
+    </div>
+
+    <div class="categorias">
+      <h3>Productos</h3>
+      {productos.map((prod) => (
+        <a href={`/productos/${prod.slug}`}>{prod.nombre}</a>
+      ))}
+    </div>
+
   </div>
 
   <div class="derechos">
@@ -20,7 +39,14 @@
   .footer {
     background: #111018;
     padding: 35px 8% 20px;
-    text-align: center;
+    color: white;
+  }
+
+  .columnas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 25px;
   }
 
   .contenido h2 {
@@ -35,22 +61,34 @@
 
   .contenido p {
     color: #aaa;
-    margin-bottom: 20px;
+    line-height: 1.6;
   }
 
-  .redes {
+  .navegacion,
+  .categorias {
     display: flex;
-    justify-content: center;
-    gap: 25px;
-    margin-bottom: 25px;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  .redes a {
+  .navegacion h3,
+  .categorias h3 {
     color: white;
-    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 8px;
   }
 
-  .redes a:hover {
+  .navegacion a,
+  .categorias a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    margin: 0;
+    transition: color 0.2s;
+  }
+
+  .navegacion a:hover,
+  .categorias a:hover {
     color: #a855f7;
   }
 
@@ -59,5 +97,13 @@
     padding-top: 20px;
     color: #888;
     font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 650px) {
+    .columnas {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
   }
 </style>

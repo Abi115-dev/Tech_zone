@@ -1,0 +1,99 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal } from "../Data/navegacion.js";
+import { productos } from "../Data/productos.js";
+---
+
+<Layout title="Mapa del sitio | TechZone">
+  <main class="contenedor">
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: "Mapa del sitio" },
+      ]}
+    />
+
+    <h1>Mapa del sitio</h1>
+    <p class="subtitulo">
+      Encuentra rápidamente cualquier sección o producto de TechZone.
+    </p>
+
+    <div class="grid-mapa">
+      <section class="bloque">
+        <h2>Páginas principales</h2>
+        <ul>
+          {menuPrincipal.map((item) => (
+            <li>
+              <a href={item.href}>{item.texto}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="bloque">
+        <h2>Todos los productos</h2>
+        <ul>
+          {productos.map((prod) => (
+            <li>
+              <a href={`/productos/${prod.slug}`}>
+                {prod.nombre} — ${prod.precio}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+  h1 {
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+  }
+  .subtitulo {
+    color: #9ca3af;
+    margin-bottom: 2rem;
+  }
+  .grid-mapa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .bloque {
+    background: #1a1625;
+    border: 1px solid #2e2640;
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .bloque h2 {
+    color: #c084fc;
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+    border-bottom: 1px solid #2e2640;
+    padding-bottom: 0.5rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 0.65rem;
+  }
+  a {
+    color: #e5e7eb;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: #c084fc;
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Página no encontrada | TechZone">
+  <main class="error-404">
+    <span class="codigo">404</span>
+    <h1>Ups, no encontramos esta página</h1>
+    <p>La ruta que buscas no existe o fue movida.</p>
+    <div class="acciones">
+      <a href="/" class="btn-principal">Volver al inicio</a>
+      <a href="/productos" class="btn-secundario">Ver productos</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .error-404 {
+    max-width: 600px;
+    margin: 5rem auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .codigo {
+    display: block;
+    font-size: 5rem;
+    font-weight: 800;
+    color: #a855f7;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    color: #ffffff;
+    margin-bottom: 0.6rem;
+  }
+  p {
+    color: #9ca3af;
+    margin-bottom: 2rem;
+  }
+  .acciones {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-principal {
+    background: #9333ea;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .btn-principal:hover {
+    background: #a855f7;
+  }
+  .btn-secundario {
+    background: #1f1a2e;
+    color: #e5e7eb;
+    border: 1px solid #3b3054;
+    text-decoration: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .btn-secundario:hover {
+    border-color: #a855f7;
+    color: #ffffff;
+  }
+</style>

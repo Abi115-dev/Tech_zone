@@ -1,11 +1,20 @@
+---
+import { menuPrincipal, esActivo } from "../Data/navegacion.js";
+const rutaActual = Astro.url.pathname;
+---
 
 <header class="header">
   <a href="/" class="logo">TECH<span>ZONE</span></a>
 
   <nav>
-    <a href="/">Inicio</a>
-    <a href="/productos">Productos</a>
-    <a href="/contacto">Contacto</a>
+    {menuPrincipal.map((item) => (
+      <a
+        href={item.href}
+        class:list={{ activo: esActivo(item.href, rutaActual) }}
+      >
+        {item.texto}
+      </a>
+    ))}
   </nav>
 
   <a href="/productos" class="btn">Explorar</a>
@@ -16,8 +25,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 7%;
+    padding: 12px 7%;
     background: #111018;
+    min-height: 65px;
   }
 
   .logo {
@@ -33,27 +43,55 @@
 
   nav {
     display: flex;
-    gap: 30px;
+    align-items: center;
+    gap: 12px;
   }
 
   nav a {
     color: white;
     text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    transition: 0.3s;
   }
 
   nav a:hover {
-    color: #a855f7;
+    background: #30213e;
+    color: #c084fc;
+  }
+
+  nav a.activo {
+    background: #9333ea;
+    color: white;
   }
 
   .btn {
     background: #9333ea;
     color: white;
-    padding: 10px 20px;
+    padding: 11px 22px;
     border-radius: 8px;
     text-decoration: none;
+    transition: 0.3s;
   }
 
   .btn:hover {
     background: #7e22ce;
+  }
+
+  @media (max-width: 650px) {
+    .header {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    nav {
+      gap: 3px;
+    }
+
+    nav a {
+      padding: 8px;
+      font-size: 14px;
+    }
   }
 </style>

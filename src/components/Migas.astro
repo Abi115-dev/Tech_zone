@@ -1,0 +1,76 @@
+---
+interface Paso {
+  texto: string;
+  href?: string;
+}
+
+interface Props {
+  pasos: Paso[];
+}
+
+const { pasos } = Astro.props;
+---
+
+<nav class="migas" aria-label="Ruta de navegación">
+  <ol>
+    {pasos.map((paso, index) => {
+      const esUltimo = index === pasos.length - 1;
+      return (
+        <li>
+          {paso.href && !esUltimo ? (
+            <a href={paso.href}>{paso.texto}</a>
+          ) : (
+            <span aria-current={esUltimo ? "page" : undefined}>
+              {paso.texto}
+            </span>
+          )}
+          {!esUltimo && <span class="separador">›</span>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<style>
+  .migas {
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .migas ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .migas li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #9ca3af;
+  }
+
+  .migas a {
+    color: #c084fc;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .migas a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .separador {
+    color: #6b7280;
+  }
+
+  .migas span[aria-current="page"] {
+    color: #f3f4f6;
+    font-weight: 500;
+  }
+</style>
