@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Migas from "../components/Migas.astro";
 import { menuPrincipal } from "../Data/navegacion.js";
 import { productos } from "../Data/productos.js";
+import { artesanos } from "../Data/artesanos.js";
 ---
 
 <Layout title="Mapa del sitio | TechZone">
@@ -26,6 +27,18 @@ import { productos } from "../Data/productos.js";
           {menuPrincipal.map((item) => (
             <li>
               <a href={item.href}>{item.texto}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="bloque">
+        <h2>Artesanos / Creadores</h2>
+        <ul>
+          {artesanos.map((art) => (
+            <li>
+              <a href={`/artesano/${art.slug}`}>
+                {art.nombre} — {art.especialidad}
+              </a>
             </li>
           ))}
         </ul>

@@ -1,4 +1,3 @@
-
 export const productos = [
   {
     slug: "audifonos",
@@ -20,5 +19,19 @@ export const productos = [
     precio: 25,
     descripcion: "Comodidad y precisión",
     imagen: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600"
+  },
+  {
+    slug: "teclado-mecanico",
+    nombre: "Teclado mecánico RGB",
+    precio: 75,
+    descripcion: "Switches táctiles y retroiluminación personalizable",
+    imagen: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=600"
+  },
+  {
+    slug: "parlante-portatil",
+    nombre: "Parlante portátil",
+    precio: 40,
+    descripcion: "Sonido potente y resistente al agua",
+    imagen: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"
   }
 ];
